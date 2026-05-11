@@ -50,7 +50,7 @@ def dynamic_prompt(request: ModelRequest) -> str:
 llm = ChatGoogleGenerativeAI(model='gemini-2.5-flash', temperature=0)
 
 agent = create_agent(
-    model = llm,
+    model=llm,
     middleware=[dynamic_prompt],
     context_schema=UserContext,
     checkpointer=InMemorySaver()
@@ -64,7 +64,7 @@ user_id = 'user123'
 user_data = USER_DATABASE.get(user_id, {})
 
 while True:
-    query = input('You can ask anything: ')
+    query = input('You can ask anything:\n')
     if query.lower() == 'exit' or query.lower() == 'quit': 
         break
     
