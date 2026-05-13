@@ -18,7 +18,7 @@ config = {"configurable": {"thread_id": "conversation_1"}}
 parser = StrOutputParser()
 
 while True:
-    query = input('You can ask anything: ')
+    query = input('You can ask anything:\n')
     if query.lower() == 'exit' or query.lower() == 'quit': break
     
     response = agent.invoke({'messages': query}, config)
