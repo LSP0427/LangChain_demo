@@ -52,8 +52,8 @@ def get_user_info(runtime: ToolRuntime[UserContext]) -> str:
     user_id = runtime.context.user_id
 
     if user_id in USER_DATABASE:
-        user = USER_DATABASE[user_id]
-        return json.dumps(user)
+        user_info = USER_DATABASE[user_id]
+        return json.dumps(user_info)
     else:
         return 'User not found'
             
@@ -76,3 +76,6 @@ response = agent.invoke(
 )
 
 print(parser.invoke(response['messages'][-1]))
+
+# for msg in response['messages']:
+#     print(msg.pretty_print())

@@ -43,5 +43,5 @@ print('-'*20)
 print('Last message\'s content:')
 print(response['messages'][-1].content)
 
-# response = agent.invoke({'messages': 'How are you?'})
-# print(response['messages'][-1])
+# for msg in response['messages']:
+#     print(msg.pretty_print())
